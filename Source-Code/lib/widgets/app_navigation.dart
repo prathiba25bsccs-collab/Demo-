@@ -23,32 +23,39 @@ class AppDestination {
 /// Shared destinations powering bottom nav, side rail, header, and footer links.
 const List<AppDestination> appDestinations = <AppDestination>[
   AppDestination(
-    label: 'Overview',
-    subtitle: 'Summary metrics and upcoming due dates',
-    route: AppRoutes.overview,
+    label: 'Dashboard',
+    subtitle: 'Challan summary, fleet snapshot, and recent alerts',
+    route: AppRoutes.dashboard,
     icon: Icons.dashboard_outlined,
     selectedIcon: Icons.dashboard,
   ),
   AppDestination(
-    label: 'Fines',
-    subtitle: 'Search, filter, and manage logged tickets',
-    route: AppRoutes.fines,
-    icon: Icons.receipt_long_outlined,
-    selectedIcon: Icons.receipt_long,
-  ),
-  AppDestination(
     label: 'Vehicles',
-    subtitle: 'Track vehicles and license plates',
+    subtitle: 'Track vehicles, plates, and pending counts',
     route: AppRoutes.vehicles,
     icon: Icons.directions_car_outlined,
     selectedIcon: Icons.directions_car,
   ),
   AppDestination(
-    label: 'Reports',
-    subtitle: 'Offense breakdowns and spending totals',
-    route: AppRoutes.reports,
-    icon: Icons.bar_chart_outlined,
-    selectedIcon: Icons.bar_chart,
+    label: 'Challans',
+    subtitle: 'Browse and filter active traffic challans',
+    route: AppRoutes.challans,
+    icon: Icons.receipt_long_outlined,
+    selectedIcon: Icons.receipt_long,
+  ),
+  AppDestination(
+    label: 'History',
+    subtitle: 'Completed payments and settled challan records',
+    route: AppRoutes.history,
+    icon: Icons.history_outlined,
+    selectedIcon: Icons.history,
+  ),
+  AppDestination(
+    label: 'Notifications',
+    subtitle: 'Due-date reminders, overdue alerts, and updates',
+    route: AppRoutes.notifications,
+    icon: Icons.notifications_outlined,
+    selectedIcon: Icons.notifications,
   ),
 ];
 

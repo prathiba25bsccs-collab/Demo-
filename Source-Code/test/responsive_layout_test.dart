@@ -16,7 +16,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('Compact layout shows header, bottom nav, and footer', (tester) async {
+  testWidgets('Compact layout shows all 5 bottom navigation links and switches pages',
+      (tester) async {
     await pumpAtSize(tester, const Size(390, 844));
 
     expect(find.byType(AppHeader), findsOneWidget);
@@ -24,13 +25,43 @@ void main() {
     expect(find.byType(AppSideNavigation), findsNothing);
     expect(find.byType(AppFooter), findsOneWidget);
 
+    for (final label in ['Dashboard', 'Vehicles', 'Challans', 'History', 'Notifications']) {
+      expect(
+        find.descendant(
+          of: find.byType(AppBottomNavigation),
+          matching: find.text(label),
+        ),
+        findsOneWidget,
+      );
+    }
+
     await tester.tap(find.descendant(
       of: find.byType(AppBottomNavigation),
-      matching: find.text('Fines'),
+      matching: find.text('Vehicles'),
     ));
     await tester.pumpAndSettle();
+    expect(find.text('Tracked Vehicles'), findsOneWidget);
 
-    expect(find.text('No traffic fines logged'), findsOneWidget);
+    await tester.tap(find.descendant(
+      of: find.byType(AppBottomNavigation),
+      matching: find.text('Challans'),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('8 shown'), findsOneWidget);
+
+    await tester.tap(find.descendant(
+      of: find.byType(AppBottomNavigation),
+      matching: find.text('History'),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Payment History'), findsOneWidget);
+
+    await tester.tap(find.descendant(
+      of: find.byType(AppBottomNavigation),
+      matching: find.text('Notifications'),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Notifications'), findsWidgets);
   });
 
   testWidgets('Medium layout switches to collapsed NavigationRail', (tester) async {
@@ -43,6 +74,7 @@ void main() {
 
     final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
     expect(rail.extended, isFalse);
+    expect(rail.destinations.length, 5);
   });
 
   testWidgets('Expanded layout switches to extended NavigationRail and footer links work',
@@ -56,13 +88,20 @@ void main() {
 
     final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
     expect(rail.extended, isTrue);
+    expect(rail.destinations.length, 5);
 
     await tester.tap(find.descendant(
       of: find.byType(AppFooter),
-      matching: find.text('Vehicles'),
+      matching: find.text('History'),
     ));
     await tester.pumpAndSettle();
+    expect(find.text('Payment History'), findsOneWidget);
 
-    expect(find.text('No vehicles added'), findsOneWidget);
+    await tester.tap(find.descendant(
+      of: find.byType(AppFooter),
+      matching: find.text('Notifications'),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Mark all read'), findsOneWidget);
   });
 }

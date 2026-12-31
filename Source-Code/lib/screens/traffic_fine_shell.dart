@@ -5,16 +5,16 @@ import '../theme/traffic_fine_theme.dart';
 import '../widgets/app_navigation.dart';
 import '../widgets/responsive_app_shell.dart';
 import 'add_fine_screen.dart';
+import 'challan_history_screen.dart';
 import 'fines_list_screen.dart';
+import 'notifications_screen.dart';
 import 'overview_screen.dart';
-import 'reports_screen.dart';
 import 'vehicles_screen.dart';
 
-/// Additive TrafficFine Tracker app shell with responsive header, navigation,
-/// content container, and footer.
+/// Additive TrafficFine Tracker app shell connecting Dashboard, Vehicles,
+/// Challans, History, and Notifications inside [ResponsiveAppShell].
 ///
-/// Mirrors the template's Material 3 setup without altering existing `main.dart`
-/// or `app.dart`. Wire into `main.dart` when ready for Milestone M1.
+/// Leaves existing template core files (`main.dart`, `app.dart`) untouched.
 class TrafficFineTrackerApp extends StatefulWidget {
   const TrafficFineTrackerApp({super.key});
 
@@ -47,12 +47,13 @@ class _TrafficFineTrackerAppState extends State<TrafficFineTrackerApp> {
   Widget build(BuildContext context) {
     final pages = <Widget>[
       OverviewScreen(
-        onViewFines: () => setState(() => _selectedIndex = 1),
+        onViewFines: () => setState(() => _selectedIndex = 2),
         onLogFine: _openAddFine,
       ),
-      const FinesListScreen(),
       const VehiclesScreen(),
-      const ReportsScreen(),
+      const FinesListScreen(),
+      const ChallanHistoryScreen(),
+      const NotificationsScreen(),
     ];
 
     return MaterialApp(
