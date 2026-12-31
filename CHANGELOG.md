@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d2678f9] - 2026-12-31 13:18:30 IST
+
+- **Progression**: `ba5637b` --> `0764d2e` --> `d2678f9`
+- **Old Commit Hash**: `ba5637b`
+- **New Commit Hash**: `d2678f9`
+- **Timestamp (IST)**: `2026-12-31 13:18:30 IST`
+- **Commit Message**: `feat(nav): wire Dashboard, Vehicles, Challans, History, and Notifications`
+
+### Progression Summary
+Added route constants for Dashboard, Challans, History, and Notifications in `Source-Code/lib/routes/app_routes.dart` and updated `appDestinations` in `app_navigation.dart` to expose all 5 requested navigation links.
+Connected each destination in `TrafficFineTrackerApp` (`IndexedStack` indices 0–4) with responsive `VehiclesScreen` fleet cards and interactive status filter chips in `FinesListScreen`.
+Created `ChallanHistoryScreen` for settled payment records and `NotificationsScreen` for overdue, due-date, dispute, and payment alerts with read-state controls.
+Expanded `Source-Code/test/responsive_layout_test.dart` to verify all 5 links and page switches across compact, medium, and expanded breakpoints; original template core files remained untouched.
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`: `2026-12-31__11-41-24.log` (1054 bytes), `2026-12-31__12-01-45.log` (1039 bytes), `2026-12-31__13-01-40.log` (0 bytes), and `log.txt` (16 bytes).
+Per repository privacy guidelines, keylogger log contents were not read and raw log files were not staged or committed.
+
+---
+
 ## [ba5637b] - 2026-12-31 13:03:00 IST
 
 - **Progression**: `0399b2f` --> `12f32d9` --> `bd02ccf` --> `ba5637b`
