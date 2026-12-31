@@ -2,15 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
 import '../theme/traffic_fine_theme.dart';
+import '../widgets/app_navigation.dart';
+import '../widgets/responsive_app_shell.dart';
+import 'add_fine_screen.dart';
 import 'fines_list_screen.dart';
 import 'overview_screen.dart';
 import 'reports_screen.dart';
 import 'vehicles_screen.dart';
 
-/// Additive TrafficFine Tracker app shell.
+/// Additive TrafficFine Tracker app shell with responsive header, navigation,
+/// content container, and footer.
 ///
-/// Mirrors the template's `NavigationBar` + `IndexedStack` structure without
-/// altering existing `main.dart` or `app.dart`. Wire into `main.dart` in M1.
+/// Mirrors the template's Material 3 setup without altering existing `main.dart`
+/// or `app.dart`. Wire into `main.dart` when ready for Milestone M1.
 class TrafficFineTrackerApp extends StatefulWidget {
   const TrafficFineTrackerApp({super.key});
 
@@ -19,52 +23,54 @@ class TrafficFineTrackerApp extends StatefulWidget {
 }
 
 class _TrafficFineTrackerAppState extends State<TrafficFineTrackerApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+  ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
+
+  void _cycleThemeMode() {
+    setState(() {
+      _themeMode = switch (_themeMode) {
+        ThemeMode.system => ThemeMode.light,
+        ThemeMode.light => ThemeMode.dark,
+        ThemeMode.dark => ThemeMode.system,
+      };
+    });
+  }
+
+  void _openAddFine() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(builder: (_) => const AddFineScreen()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final destinations = <Widget>[
-      OverviewScreen(onViewFines: () => setState(() => _selectedIndex = 1)),
+    final pages = <Widget>[
+      OverviewScreen(
+        onViewFines: () => setState(() => _selectedIndex = 1),
+        onLogFine: _openAddFine,
+      ),
       const FinesListScreen(),
       const VehiclesScreen(),
       const ReportsScreen(),
     ];
 
     return MaterialApp(
+      navigatorKey: _navigatorKey,
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: TrafficFineTheme.light,
       darkTheme: TrafficFineTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.dashboard_outlined),
-              selectedIcon: Icon(Icons.dashboard),
-              label: 'Overview',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.receipt_long_outlined),
-              selectedIcon: Icon(Icons.receipt_long),
-              label: 'Fines',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.directions_car_outlined),
-              selectedIcon: Icon(Icons.directions_car),
-              label: 'Vehicles',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.bar_chart_outlined),
-              selectedIcon: Icon(Icons.bar_chart),
-              label: 'Reports',
-            ),
-          ],
-        ),
+      home: ResponsiveAppShell(
+        destinations: appDestinations,
+        selectedIndex: _selectedIndex,
+        onSelectDestination: (index) => setState(() => _selectedIndex = index),
+        themeMode: _themeMode,
+        onToggleTheme: _cycleThemeMode,
+        onPrimaryAction: _openAddFine,
+        primaryActionLabel: 'Log Fine',
+        body: IndexedStack(index: _selectedIndex, children: pages),
       ),
     );
   }
