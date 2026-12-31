@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ffddd1c] - 2026-12-31 14:39:00 IST
+
+- **Progression**: `d2678f9` --> `74351fe` --> `ffddd1c`
+- **Old Commit Hash**: `d2678f9`
+- **New Commit Hash**: `ffddd1c`
+- **Timestamp (IST)**: `2026-12-31 14:39:00 IST`
+- **Commit Message**: `style(dashboard): refine colors, typography, cards, and mobile spacing`
+
+### Progression Summary
+Upgraded `TrafficFineTheme` with a cohesive slate/midnight-navy light and dark palette, explicit `TextTheme` hierarchy with `FontFeature.tabularFigures()`, brightness-aware semantic color helpers, subtle card shadows, and styled buttons, chips, dividers, and navigation bar themes.
+Polished `SummaryStatCard` with gradient top accent bars, hairline borders, percentage gauges, and compact vertical amount stacking to prevent truncation or overflow on narrow mobile screens.
+Refined `FineStatusBadge` with brightness-aware colors, hairline borders, and status indicator dots for Paid, Unpaid, Contested, and Overdue states.
+Enhanced `OverviewScreen` with a settlement ring gauge on tablet/desktop, slim inline progress bar on compact phones, IND-style license plate badges, semantic offense category icon tints, and balanced responsive spacing; original template core files remained untouched.
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`: `2026-12-31__11-41-24.log` (1054 bytes), `2026-12-31__12-01-45.log` (1039 bytes), `2026-12-31__13-01-40.log` (452 bytes), `2026-12-31__14-24-25.log` (0 bytes), and `log.txt` (16 bytes).
+Per repository privacy guidelines, keylogger log contents were not read and raw log files were not staged or committed.
+
+---
+
 ## [d2678f9] - 2026-12-31 13:18:30 IST
 
 - **Progression**: `ba5637b` --> `0764d2e` --> `d2678f9`
