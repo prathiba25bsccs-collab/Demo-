@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ba5637b] - 2026-12-31 13:03:00 IST
+
+- **Progression**: `0399b2f` --> `12f32d9` --> `bd02ccf` --> `ba5637b`
+- **Old Commit Hash**: `bd02ccf`
+- **New Commit Hash**: `ba5637b`
+- **Timestamp (IST)**: `2026-12-31 13:03:00 IST`
+- **Commit Message**: `feat(dashboard): add automobile-themed challan summary dashboard`
+
+### Progression Summary
+Added deterministic sample fleet and challan records in `Source-Code/lib/data/sample_challans.dart` (3 vehicles, 8 challans: 4 pending including 2 overdue and 1 contested, 4 paid).
+Extended `TrafficFineTheme` with automobile cockpit gradient and road-signal accent colors, and enhanced `SummaryStatCard` with top accent strip, badge pill, amount readout, and gauge progress bar.
+Built the automobile-themed `OverviewScreen` dashboard with hero banner, responsive Total/Pending/Paid summary cards, My Fleet snapshot with license-plate badges, and Recent Challans list.
+Added `Source-Code/test/dashboard_test.dart` to verify computed KPI counts/amounts and fleet plates; original template core files remained untouched.
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`: `2026-12-31__11-41-24.log` (1054 bytes), `2026-12-31__12-01-45.log` (1039 bytes), `2026-12-31__13-01-40.log` (0 bytes), and `log.txt` (16 bytes).
+Per repository privacy guidelines, keylogger log contents were not read and raw log files were not staged or committed.
+
+---
+
 ## [0399b2f] - 2026-12-31 12:41:00 IST
 
 - **Progression**: `f2b664d` --> `0399b2f`
